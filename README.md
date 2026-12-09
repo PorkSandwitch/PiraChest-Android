@@ -14,10 +14,12 @@
 <br/>
 
 <a href="https://github.com/PorkSandwitch/PiraChest-Android/releases/latest"><img src="https://img.shields.io/badge/%E2%AC%87%20%20Download%20APK-B48CFF?style=for-the-badge&labelColor=1a1a2e" height="44" alt="Download APK"/></a>
+&nbsp;
+<a href="https://t.me/pirachestandroid"><img src="https://img.shields.io/badge/Join%20on%20Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" height="44" alt="Join on Telegram"/></a>
 
 <br/>
 
-[Features](#features) · [Screenshots](#screenshots) · [Build from source](#build-from-source) · [Install](#install) · [Report a bug](https://github.com/PorkSandwitch/PiraChest-Android/issues)
+[Features](#features) · [Screenshots](#screenshots) · [Build from source](#build-from-source) · [Install](#install) · [Community](#community) · [Report a bug](https://github.com/PorkSandwitch/PiraChest-Android/issues)
 
 </div>
 
@@ -95,6 +97,9 @@ Paste a link and download exactly what you want.
 
 Requires Android 8.0 (API 26) or newer. Updating from an earlier version keeps your data.
 
+> [!IMPORTANT]
+> **Coming from v0.1.0?** Install this APK manually once. From 0.2.0 onward, the app updates itself.
+
 ## How it works
 
 - **yt-dlp** extracts YouTube links and handles media downloads.
@@ -159,11 +164,25 @@ git clone https://github.com/PorkSandwitch/PiraChest-Android.git
 
 Android Studio creates `local.properties` for your SDK path. Do not commit it.
 
+## Community
+
+<div align="center">
+
+<a href="https://t.me/pirachestandroid"><img src="https://img.shields.io/badge/Join%20the%20PiraChest%20Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" height="48" alt="Join the PiraChest Telegram"/></a>
+
+**Join the Telegram channel for:**
+
+📢 **Update announcements** &nbsp;·&nbsp; 🐞 **Bug reports and fixes** &nbsp;·&nbsp; 💡 **Feature requests** &nbsp;·&nbsp; 🆘 **Help from other users**
+
+<sub>New versions are announced there first. You can also report bugs on [GitHub](https://github.com/PorkSandwitch/PiraChest-Android/issues).</sub>
+
+</div>
+
 ## Project status
 
 Version **0.2.0**. This is an early release, so some features may be incomplete, and changes to third-party providers can affect streams and downloads.
 
-Found a bug? [Open an issue](https://github.com/PorkSandwitch/PiraChest-Android/issues) with your device model, Android version, steps to reproduce, and any error message. Please don't post passwords or account tokens.
+Found a bug? Tell us on [Telegram](https://t.me/pirachestandroid) or [open an issue](https://github.com/PorkSandwitch/PiraChest-Android/issues) with your device model, Android version, steps to reproduce, and any error message. Please don't post passwords or account tokens.
 
 ## Content disclaimer
 
