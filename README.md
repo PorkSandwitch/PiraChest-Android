@@ -38,17 +38,54 @@ An Android adaptation of [PiraChest](https://github.com/TheJustRun/PiraChest). I
 
 ## Features
 
+<table>
+<tr>
+<td width="33%" valign="top">
+
+### 🎌 Anime
+Browse the AniList catalogue, pick episodes and providers, and watch in the built-in player.
+
+- Episode browsing and server selection
+- Fullscreen and screen rotation
+- Episode downloads where a source allows it
+
+</td>
+<td width="33%" valign="top">
+
+### 🎬 Movies and TV
+Trending, popular and top-rated titles from TMDB, with search and one-tap watching.
+
+- Hosted players inside the app
+- Per-episode watched tracking
+- Continue and automatic next season
+
+</td>
+<td width="33%" valign="top">
+
+### ▶️ YouTube
+Paste a link and download exactly what you want.
+
+- Video and audio downloads
+- Format and quality selection
+- Details and thumbnail preview
+
+</td>
+</tr>
+</table>
+
+### Everything else
+
 | | |
 |---|---|
-| **Anime** | Catalogue from AniList, episode browsing, provider selection, built-in player, and episode downloads when a compatible source is available. |
-| **Movies and TV Shows** | Trending, popular and top-rated titles from TMDB with search. Watch through hosted players inside the app, with per-episode tracking, Continue, and automatic next season. |
-| **YouTube** | Paste a link to see video details and thumbnails, pick a format and quality, and download video or audio. |
-| **Downloads** | Queue with progress, history, and local playback with picture-in-picture. |
-| **Recently Watched** | Pick up where you left off from Home or from each tab. |
-| **Customisable** | Light and dark themes, a bottom bar you can rearrange, and a quick tour on first launch. |
-| **Auto updates** | A banner on launch checks GitHub Releases. Choose **Update now** or **Later**. |
+| ⏯️ **Recently Watched** | Resume movies, shows and anime from Home or from each tab. |
+| 📥 **Download manager** | Live queue with progress, full history and local playback. |
+| 🖼️ **Picture-in-picture** | Keep watching while you use other apps. |
+| 🎨 **Make it yours** | Light and dark themes, plus a bottom bar you can rearrange. |
+| 🔄 **Built-in updates** | A banner on launch checks GitHub Releases. Choose **Update now** or **Later**. |
+| 👋 **Quick tour** | A short first-launch walkthrough, shown once. |
 
-Movies and TV Shows are streaming only. Downloads are not available for them.
+> [!NOTE]
+> Movies and TV Shows are streaming only. Downloads are not available for them.
 
 ## Install
 
