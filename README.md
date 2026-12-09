@@ -7,12 +7,17 @@
 **Anime, Movies, TV Shows and YouTube in one app.**
 
 [![Release](https://img.shields.io/github/v/release/PorkSandwitch/PiraChest-Android?style=for-the-badge&color=B48CFF&label=Latest)](https://github.com/PorkSandwitch/PiraChest-Android/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/PorkSandwitch/PiraChest-Android/total?style=for-the-badge&color=7F52FF)](https://github.com/PorkSandwitch/PiraChest-Android/releases)
 [![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](#install)
-[![Kotlin](https://img.shields.io/badge/Kotlin-100%25-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](#built-with)
+[![Stars](https://img.shields.io/github/stars/PorkSandwitch/PiraChest-Android?style=for-the-badge&color=FFB300)](https://github.com/PorkSandwitch/PiraChest-Android/stargazers)
 [![License](https://img.shields.io/badge/License-PolyForm%20NC-orange?style=for-the-badge)](#license)
 
-[**Download**](https://github.com/PorkSandwitch/PiraChest-Android/releases/latest) · [Features](#features) · [Screenshots](#screenshots) · [Build from source](#build-from-source) · [Report a bug](https://github.com/PorkSandwitch/PiraChest-Android/issues)
+<br/>
+
+<a href="https://github.com/PorkSandwitch/PiraChest-Android/releases/latest"><img src="https://img.shields.io/badge/%E2%AC%87%20%20Download%20APK-B48CFF?style=for-the-badge&labelColor=1a1a2e" height="44" alt="Download APK"/></a>
+
+<br/>
+
+[Features](#features) · [Screenshots](#screenshots) · [Build from source](#build-from-source) · [Install](#install) · [Report a bug](https://github.com/PorkSandwitch/PiraChest-Android/issues)
 
 </div>
 
@@ -61,7 +66,47 @@ Requires Android 8.0 (API 26) or newer. Updating from an earlier version keeps y
 
 ## Built with
 
-Kotlin · Jetpack Compose · Material 3 · AndroidX Media3 · OkHttp · Jsoup · yt-dlp · FFmpeg · AniList API · TMDB
+<table>
+<tr>
+<td><b>App</b></td>
+<td>
+<img src="https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white" alt="Kotlin"/>
+<img src="https://img.shields.io/badge/Jetpack%20Compose-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white" alt="Jetpack Compose"/>
+<img src="https://img.shields.io/badge/Material%203-757575?style=flat-square&logo=materialdesign&logoColor=white" alt="Material 3"/>
+<img src="https://img.shields.io/badge/Coil-2B2B2B?style=flat-square" alt="Coil"/>
+</td>
+</tr>
+<tr>
+<td><b>Playback</b></td>
+<td>
+<img src="https://img.shields.io/badge/AndroidX%20Media3-3DDC84?style=flat-square&logo=android&logoColor=white" alt="AndroidX Media3"/>
+<img src="https://img.shields.io/badge/ExoPlayer%20%2B%20HLS-3DDC84?style=flat-square&logo=android&logoColor=white" alt="ExoPlayer and HLS"/>
+<img src="https://img.shields.io/badge/WebView-4285F4?style=flat-square&logo=googlechrome&logoColor=white" alt="WebView"/>
+</td>
+</tr>
+<tr>
+<td><b>Networking</b></td>
+<td>
+<img src="https://img.shields.io/badge/OkHttp-3E6B8A?style=flat-square" alt="OkHttp"/>
+<img src="https://img.shields.io/badge/Jsoup-F7A41D?style=flat-square" alt="Jsoup"/>
+<img src="https://img.shields.io/badge/Kotlin%20Coroutines-7F52FF?style=flat-square&logo=kotlin&logoColor=white" alt="Kotlin Coroutines"/>
+</td>
+</tr>
+<tr>
+<td><b>Media tools</b></td>
+<td>
+<img src="https://img.shields.io/badge/yt--dlp-FF0000?style=flat-square&logo=youtube&logoColor=white" alt="yt-dlp"/>
+<img src="https://img.shields.io/badge/FFmpeg-007808?style=flat-square&logo=ffmpeg&logoColor=white" alt="FFmpeg"/>
+</td>
+</tr>
+<tr>
+<td><b>Data</b></td>
+<td>
+<img src="https://img.shields.io/badge/AniList-02A9FF?style=flat-square&logo=anilist&logoColor=white" alt="AniList"/>
+<img src="https://img.shields.io/badge/TMDB-01B4E4?style=flat-square&logo=themoviedatabase&logoColor=white" alt="TMDB"/>
+</td>
+</tr>
+</table>
 
 ## Build from source
 
