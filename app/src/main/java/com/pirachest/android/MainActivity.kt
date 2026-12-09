@@ -17,7 +17,7 @@ class MainActivity : ComponentActivity() {
         registerForActivityResult(ActivityResultContracts.RequestPermission()) {  }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        
+
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         if (Build.VERSION.SDK_INT >= 33 &&

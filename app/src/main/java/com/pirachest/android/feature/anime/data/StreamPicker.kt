@@ -32,7 +32,7 @@ enum class QualityChoice(val id: String, val label: String, val maxHeight: Int?)
 
 data class StreamPick(
     val stream: VideoStreamSource,
-    
+
     val note: String?
 )
 
@@ -56,9 +56,9 @@ object StreamPicker {
         val height = heightOf(stream)
         var score = when {
             wanted.maxHeight == null -> height ?: 900
-            height == null -> 500                       
-            height <= wanted.maxHeight -> 10_000 + height   
-            else -> 5_000 - height                      
+            height == null -> 500
+            height <= wanted.maxHeight -> 10_000 + height
+            else -> 5_000 - height
         }
         if (isBackup(stream)) score -= 100_000
         return score

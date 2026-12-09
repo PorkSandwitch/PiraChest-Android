@@ -13,6 +13,9 @@ import java.io.File
 data class PublishedMedia(val uri: String, val location: String)
 
 object MediaPublisher {
+    /** 256 KB instead of Kotlin's 8 KB default: far fewer read/write calls when saving large videos. */
+    private const val COPY_BUFFER = 256 * 1024
+
     private fun mimeFor(ext: String): String = when (ext.lowercase()) {
         "mp3" -> "audio/mpeg"
         "m4a" -> "audio/mp4"
@@ -58,7 +61,7 @@ object MediaPublisher {
                 ?: error("Could not create the download in the selected folder.")
             try {
                 context.contentResolver.openOutputStream(destination.uri, "w")?.use { output ->
-                    source.inputStream().use { input -> input.copyTo(output) }
+                    source.inputStream().use { input -> input.copyTo(output, COPY_BUFFER) }
                 } ?: error("Could not write to the selected folder.")
                 return PublishedMedia(destination.uri.toString(), "Selected folder/${source.name}")
             } catch (error: Throwable) {
@@ -80,7 +83,7 @@ object MediaPublisher {
                 ?: error("Android could not create the file in Downloads/PiraChest.")
             try {
                 resolver.openOutputStream(destination, "w")?.use { output ->
-                    source.inputStream().use { input -> input.copyTo(output) }
+                    source.inputStream().use { input -> input.copyTo(output, COPY_BUFFER) }
                 } ?: error("Could not open the Downloads folder for writing.")
                 val ready = ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }
                 resolver.update(destination, ready, null, null)
@@ -94,7 +97,7 @@ object MediaPublisher {
         val publicDir = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "PiraChest")
         if (!publicDir.exists() && !publicDir.mkdirs()) error("Could not create Downloads/PiraChest.")
         val destination = File(publicDir, source.name)
-        source.copyTo(destination, overwrite = true)
+        source.copyTo(destination, overwrite = true, bufferSize = COPY_BUFFER)
         return PublishedMedia(destination.absolutePath, destination.absolutePath)
     }
 }

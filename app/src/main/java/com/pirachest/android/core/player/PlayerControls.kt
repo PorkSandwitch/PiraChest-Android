@@ -41,10 +41,10 @@ fun PlayerControlsLayer(
     var duration by remember(player) { mutableLongStateOf(player.duration.coerceAtLeast(0L)) }
     var dragFraction by remember(player) { mutableStateOf<Float?>(null) }
     var interaction by remember { mutableIntStateOf(0) }
-    var flash by remember { mutableIntStateOf(0) }      
+    var flash by remember { mutableIntStateOf(0) }
     var flashToken by remember { mutableIntStateOf(0) }
     val currentVisible by rememberUpdatedState(visible)
-    
+
     val gestures = rememberVolumeBrightnessController()
     val inPip = rememberIsInPictureInPicture()
     LaunchedEffect(inPip) { if (inPip) onVisibleChange(false) }
@@ -89,7 +89,10 @@ fun PlayerControlsLayer(
             .fillMaxSize()
             .pointerInput(player) {
                 detectTapGestures(
-                    onTap = { onVisibleChange(!currentVisible) },
+                    // A tap on the video surface only reveals the controls. It must
+                    // never act as a play/pause command; pausing is exclusive to the
+                    // dedicated center Play/Pause button below.
+                    onTap = { if (!currentVisible) onVisibleChange(true) },
                     onDoubleTap = { offset ->
                         if (offset.x < size.width / 2f) { seekBy(-seekMs); flash = -1 } else { seekBy(seekMs); flash = 1 }
                         flashToken++

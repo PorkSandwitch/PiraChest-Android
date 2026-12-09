@@ -74,9 +74,9 @@ fun AnimePlayerOverlay(
     onSelectProvider: (String) -> Unit = {},
     onSelectStream: (VideoStreamSource) -> Unit,
     onNextEpisode: (() -> Unit)? = null,
-    
+
     onEnded: () -> Unit = {},
-    
+
     preferredMaxHeight: Int? = 720,
     onClose: () -> Unit
 ) {
@@ -120,7 +120,7 @@ fun AnimePlayerOverlay(
             val builder = buildUponParameters()
                 .setTunnelingEnabled(false)
                 .setPreferredTextLanguage("en")
-            
+
             if (preferredMaxHeight != null) builder.setMaxVideoSize(preferredMaxHeight * 16 / 9, preferredMaxHeight)
             parameters = builder.build()
         }
@@ -206,7 +206,7 @@ fun AnimePlayerOverlay(
                 if (playbackState == Player.STATE_READY) {
                     playerError = null
                 }
-                
+
                 if (playbackState == Player.STATE_ENDED) {
                     endedCallback()
                     nextEpisodeCallback?.invoke()
@@ -319,7 +319,7 @@ fun AnimePlayerOverlay(
                     subtitleView?.setFixedTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 22f)
                 }
             },
-            
+
             update = { view -> if (view.player !== player) view.player = player },
             onRelease = { it.player = null },
             modifier = Modifier.fillMaxSize()
@@ -462,7 +462,7 @@ fun AnimePlayerOverlay(
                     val hasMultiHlsTracks = videoGroups.sumOf { it.length } > 1
 
                     if (qualityStreamOptions.isNotEmpty()) {
-                        
+
                         qualityStreamOptions.forEach { qStream ->
                             val isActive = qStream.url == stream.url
                             val sameName = qStream.providerName.equals(stream.providerName, ignoreCase = true)
@@ -481,7 +481,7 @@ fun AnimePlayerOverlay(
                             )
                         }
                     } else if (hasMultiHlsTracks) {
-                        
+
                         DropdownMenuItem(
                             text = { Text((if (selectedQualityMode == "auto") "✓ " else "") + "Auto") },
                             onClick = {
@@ -494,7 +494,7 @@ fun AnimePlayerOverlay(
                             }
                         )
                         videoGroups.forEach { g ->
-                            
+
                             val trackIndices = (0 until g.length)
                                 .filter { g.isTrackSupported(it) }
                                 .sortedByDescending { g.getTrackFormat(it).height }

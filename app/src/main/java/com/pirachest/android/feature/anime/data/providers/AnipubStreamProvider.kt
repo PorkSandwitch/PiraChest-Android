@@ -35,7 +35,7 @@ class AnipubStreamProvider(
         for (candidate in searchCandidates(titles).take(3)) {
             val local = fetchDetails(candidate.id) ?: continue
             val eps = local.optJSONArray("ep") ?: JSONArray()
-            val count = eps.length() + 1 
+            val count = eps.length() + 1
             if (count < 1) continue
             return (1..count).map { number ->
                 val epTitle = if (number >= 2) eps.optJSONObject(number - 2)?.optString("name", "")?.trim().orEmpty() else ""

@@ -51,14 +51,14 @@ data class AnimeUiState(
     val activeStream: VideoStreamSource? = null,
     val availableStreams: List<VideoStreamSource> = emptyList(),
     val notice: String? = null,
-    
+
     val audio: AudioChoice = AudioChoice.SUB,
     val quality: QualityChoice = QualityChoice.BEST,
-    
+
     val watchedEpisodes: Set<Int> = emptySet(),
-    
+
     val continueWatching: List<HistoryEntry> = emptyList(),
-    
+
     val playingMaxHeight: Int? = null
 )
 
@@ -119,7 +119,7 @@ class AnimeViewModel(application: Application) : AndroidViewModel(application) {
             searchJob?.cancel()
             if (_uiState.value.homeSections.trending.isEmpty()) loadHomeSections()
         } else {
-            
+
             searchDebounceJob = viewModelScope.launch {
                 delay(550)
                 search()
@@ -179,7 +179,7 @@ class AnimeViewModel(application: Application) : AndroidViewModel(application) {
         _uiState.update {
             it.copy(
                 selectedAnime = anime,
-                
+
                 episodes = cached ?: emptyList(),
                 isLoadingEpisodes = cached == null,
                 watchedEpisodes = history.watchedFor(anime.anilistId),
@@ -198,7 +198,7 @@ class AnimeViewModel(application: Application) : AndroidViewModel(application) {
 
         episodeLoadJob = viewModelScope.launch {
             try {
-                
+
                 val dbEpisodes = withTimeoutOrNull(30_000L) {
                     repository.getEpisodes(anime, providerId)
                         .distinctBy { it.number }
@@ -260,7 +260,7 @@ class AnimeViewModel(application: Application) : AndroidViewModel(application) {
                 activeStream = null,
                 availableStreams = emptyList(),
                 playingEpisodeNumber = null,
-                
+
                 selectedAnime = if (abandonedDetail) null else it.selectedAnime,
                 error = null
             )
@@ -381,7 +381,7 @@ class AnimeViewModel(application: Application) : AndroidViewModel(application) {
             try {
 
                 var gotAny = false
-                
+
                 withTimeoutOrNull(60_000L) {
                 repository.resolveStreamsProgressive(anime, episodeNumber, providerId).collect { batch ->
                     if (requestId != streamResolveRequest || batch.isEmpty()) return@collect
@@ -417,7 +417,7 @@ class AnimeViewModel(application: Application) : AndroidViewModel(application) {
                         )
                     }
                 } else {
-                    
+
                     val all = _uiState.value.availableStreams
                     StreamPicker.choose(all, audio, quality)?.note?.let(::toast)
                 }
@@ -503,7 +503,7 @@ class AnimeViewModel(application: Application) : AndroidViewModel(application) {
             }
             var lastError: Throwable? = null
             for (stream in ordered) {
-                
+
                 val qualityText = StreamPicker.heightOf(stream)?.let { "${it}p" }
                     ?: quality.maxHeight?.let { "up to ${it}p" }
                     ?: "best available"

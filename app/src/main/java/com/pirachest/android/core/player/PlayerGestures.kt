@@ -43,7 +43,7 @@ class VolumeBrightnessController(
 
     var label by mutableStateOf<String?>(null)
         private set
-    
+
     var token by mutableStateOf(0)
         private set
 

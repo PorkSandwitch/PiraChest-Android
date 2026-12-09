@@ -11,7 +11,7 @@ import com.pirachest.android.core.media.MediaToolchainUpdater
 class PiraChestApplication : Application(), ImageLoaderFactory {
     override fun onCreate() {
         super.onCreate()
-        
+
         DownloadManagerStore.init(this)
 
         MediaToolchainUpdater.initialize(this)
@@ -27,7 +27,7 @@ class PiraChestApplication : Application(), ImageLoaderFactory {
         }
         .respectCacheHeaders(false)
         .crossfade(false)
-        
+
         .allowRgb565(true)
         .allowHardware(true)
         .build()

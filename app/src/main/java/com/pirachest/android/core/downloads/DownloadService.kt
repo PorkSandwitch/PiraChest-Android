@@ -36,7 +36,7 @@ class DownloadService : Service() {
                 startForeground(NOTIFICATION_ID, first)
             }
         } catch (t: Throwable) {
-            
+
             stopSelf()
             return START_NOT_STICKY
         }

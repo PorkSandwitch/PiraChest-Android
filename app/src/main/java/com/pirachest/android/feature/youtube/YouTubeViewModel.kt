@@ -15,6 +15,13 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+
+private val YouTubeLinkRegex = Regex(
+    """^https?://((www|m|music)\.)?(youtube\.com/(watch\?(.*&)?v=|shorts/|live/)|youtu\.be/)[A-Za-z0-9_-]{11}.*$""",
+    RegexOption.IGNORE_CASE
+)
 
 data class YouTubeUiState(
     val url: String = "",
@@ -35,11 +42,23 @@ class YouTubeViewModel(application: Application) : AndroidViewModel(application)
     private val repository = YouTubeRepository(application)
     private val _state = MutableStateFlow(YouTubeUiState())
     val state = _state.asStateFlow()
+    private var autoFetchJob: Job? = null
+
+    /** After a short pause, fetch automatically if the box holds a complete YouTube link. */
+    private fun scheduleAutoFetch() {
+        autoFetchJob?.cancel()
+        if (!YouTubeLinkRegex.matches(_state.value.url.trim())) return
+        autoFetchJob = viewModelScope.launch {
+            delay(500)
+            fetch()
+        }
+    }
 
     fun setUrl(value: String) {
         _state.value = _state.value.copy(
             url = value, message = null, video = null, selectedQuality = null, downloadedPath = null
         )
+        scheduleAutoFetch()
     }
 
     fun setAudioOnly(value: Boolean) {
@@ -81,7 +100,7 @@ class YouTubeViewModel(application: Application) : AndroidViewModel(application)
             etaSeconds = 0L
         )
         viewModelScope.launch {
-            
+
             launch {
                 runCatching { repository.fetchQuickDetails(url) }.getOrNull()?.let { preview ->
                     if (_state.value.url == url && _state.value.loading) {
@@ -105,6 +124,12 @@ class YouTubeViewModel(application: Application) : AndroidViewModel(application)
             } catch (error: Exception) {
                 Result.failure(error)
             }
+            if (_state.value.url.trim() != url) {
+                // The link changed while we were inspecting: don't show the old video, look at the new link instead.
+                _state.value = _state.value.copy(loading = false)
+                scheduleAutoFetch()
+                return@launch
+            }
             result.onSuccess { video ->
                 _state.value = _state.value.copy(
                     video = video,
@@ -121,7 +146,7 @@ class YouTubeViewModel(application: Application) : AndroidViewModel(application)
                     ?.take(240)
                 _state.value = _state.value.copy(
                     loading = false,
-                    
+
                     selectedQuality = null,
                     message = if (detail.isNullOrBlank()) {
                         "Could not inspect video. Check the link and internet connection, then try again."

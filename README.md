@@ -1,6 +1,6 @@
 # PiraChest for Android
 
-An Android adaptation of PiraChest, focused on **Anime and YouTube**.
+An Android adaptation of PiraChest, focused on **Anime, Movies, TV Shows and YouTube**.
 
 > [!WARNING]
 > **AI-assisted development:** Free AI models and tools were used during development to help debug, refactor, and improve parts of the code. Their suggestions were reviewed and tested, but they can still be wrong. This is an early release, so please report bugs with clear reproduction steps.
@@ -18,6 +18,12 @@ This project is based on [TheJustRun/PiraChest](https://github.com/TheJustRun/Pi
 - Fullscreen playback and screen rotation.
 - Episode downloads when a compatible source is available.
 
+### Movies and TV shows
+- Browse trending, popular and top-rated titles from TMDB, and search.
+- Watch through hosted embedded players inside the app.
+- **Recently Watched** rows on Home and in each tab to pick up where you left off.
+- Per-episode watched tracking for TV shows, with "Continue" and automatic next-season handling.
+
 ### YouTube
 - YouTube video link fetching.
 - Video and audio downloads.
@@ -30,6 +36,7 @@ This project is based on [TheJustRun/PiraChest](https://github.com/TheJustRun/Pi
 - Download history.
 - Local media playback.
 - FFmpeg integration for media processing.
+- Update banner on app start (checks GitHub Releases; choose **Update now** or **Later**).
 - App appearance and playback settings.
 - Dark theme support.
 
@@ -50,9 +57,10 @@ This project is based on [TheJustRun/PiraChest](https://github.com/TheJustRun/Pi
 
 ## Supported content
 
-PiraChest for Android currently focuses on two supported areas:
+PiraChest for Android currently focuses on these supported areas:
 
 - **Anime** — browse catalogue information, view episodes, choose available providers, watch streams, and download episodes when a compatible source is available.
+- **Movies and TV shows** — browse and stream through hosted players. Downloads are not available for movies and TV shows.
 - **YouTube** — inspect supported YouTube links and download available video or audio formats.
 
 Other sections shown as "Coming soon" are not currently supported download features.
@@ -107,7 +115,7 @@ Users are responsible for ensuring that their use of the application complies wi
 
 Get the latest Android APK from the [GitHub Releases page](https://github.com/PorkSandwitch/PiraChest-Android/releases).
 
-**Current release:** [PiraChest v0.1.0](https://github.com/PorkSandwitch/PiraChest-Android/releases/tag/v0.1.0)
+**Current release:** [PiraChest v0.2.0](https://github.com/PorkSandwitch/PiraChest-Android/releases/tag/v0.2.0)
 
 Install the APK manually on your Android device. Android may ask you to allow installations from your browser or file manager.
 
@@ -150,13 +158,15 @@ A release APK must be signed with a private release keystore.
 
 The same signing key is required for future app updates.
 
+To ship an update: bump `versionCode` and `versionName` in `app/build.gradle.kts`, build a signed release APK, then publish a GitHub release tagged `v<versionName>` (for example `v0.2.0`) with that APK attached. Installed apps show an update banner the next time they start.
+
 ---
 
 ## Project status
 
-**Version:** `0.1.0`
+**Version:** `0.2.0`
 
-This is the first public Android release. Some features may be incomplete, and changes to third-party providers or websites may affect stream discovery and downloads.
+This is an early release. Some features may be incomplete, and changes to third-party providers or websites may affect stream discovery and downloads.
 
 If you find a bug, please [open an issue](https://github.com/PorkSandwitch/PiraChest-Android/issues).
 
