@@ -1,202 +1,106 @@
+<div align="center">
+
+<img src="app/src/main/res/drawable-nodpi/pirachest_logo.png" width="110" alt="PiraChest logo"/>
+
 # PiraChest for Android
 
-An Android adaptation of PiraChest, focused on **Anime, Movies, TV Shows and YouTube**.
+**Anime, Movies, TV Shows and YouTube in one app.**
+
+[![Release](https://img.shields.io/github/v/release/PorkSandwitch/PiraChest-Android?style=for-the-badge&color=B48CFF&label=Latest)](https://github.com/PorkSandwitch/PiraChest-Android/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/PorkSandwitch/PiraChest-Android/total?style=for-the-badge&color=7F52FF)](https://github.com/PorkSandwitch/PiraChest-Android/releases)
+[![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](#install)
+[![Kotlin](https://img.shields.io/badge/Kotlin-100%25-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](#built-with)
+[![License](https://img.shields.io/badge/License-PolyForm%20NC-orange?style=for-the-badge)](#license)
+
+[**Download**](https://github.com/PorkSandwitch/PiraChest-Android/releases/latest) · [Features](#features) · [Screenshots](#screenshots) · [Build from source](#build-from-source) · [Report a bug](https://github.com/PorkSandwitch/PiraChest-Android/issues)
+
+</div>
+
+---
+
+An Android adaptation of [PiraChest](https://github.com/TheJustRun/PiraChest). It is a separate project, not the original desktop application and not an official release from the upstream maintainer.
 
 > [!WARNING]
-> **AI-assisted development:** Free AI models and tools were used during development to help debug, refactor, and improve parts of the code. Their suggestions were reviewed and tested, but they can still be wrong. This is an early release, so please report bugs with clear reproduction steps.
-
-This project is based on [TheJustRun/PiraChest](https://github.com/TheJustRun/PiraChest). It is a separate Android adaptation, not the original desktop application or an official release from the upstream maintainer.
-
----
-
-## Features
-
-### Anime
-- Anime discovery and catalogue information from AniList.
-- Episode browsing and provider selection.
-- Built-in video playback.
-- Fullscreen playback and screen rotation.
-- Episode downloads when a compatible source is available.
-
-### Movies and TV shows
-- Browse trending, popular and top-rated titles from TMDB, and search.
-- Watch through hosted embedded players inside the app.
-- **Recently Watched** rows on Home and in each tab to pick up where you left off.
-- Per-episode watched tracking for TV shows, with "Continue" and automatic next-season handling.
-
-### YouTube
-- YouTube video link fetching.
-- Video and audio downloads.
-- Available format and quality selection.
-- Video information and thumbnail previews.
-- yt-dlp integration for media extraction.
-
-### Other features
-- Download queue with progress information.
-- Download history.
-- Local media playback.
-- FFmpeg integration for media processing.
-- Update banner on app start (checks GitHub Releases; choose **Update now** or **Later**).
-- App appearance and playback settings.
-- Dark theme support.
-
----
+> **AI-assisted development:** free AI models and tools helped debug, refactor and improve parts of the code. Their suggestions were reviewed and tested, but can still be wrong. This is an early release, so please report bugs with clear reproduction steps.
 
 ## Screenshots
 
 <p align="center">
-  <img src="screenshots/s1.jpg" width="48%" alt="PiraChest Home Screen"/>
-  <img src="screenshots/s3.jpg" width="48%" alt="PiraChest YouTube Screen"/>
+  <img src="screenshots/s1.jpg" width="32%" alt="Home"/>
+  <img src="screenshots/s3.jpg" width="32%" alt="YouTube"/>
+  <img src="screenshots/s4.jpg" width="32%" alt="Settings"/>
 </p>
 
-<p align="center">
-  <img src="screenshots/s4.jpg" width="48%" alt="PiraChest Settings Screen"/>
-</p>
+## Features
 
----
+| | |
+|---|---|
+| **Anime** | Catalogue from AniList, episode browsing, provider selection, built-in player, and episode downloads when a compatible source is available. |
+| **Movies and TV Shows** | Trending, popular and top-rated titles from TMDB with search. Watch through hosted players inside the app, with per-episode tracking, Continue, and automatic next season. |
+| **YouTube** | Paste a link to see video details and thumbnails, pick a format and quality, and download video or audio. |
+| **Downloads** | Queue with progress, history, and local playback with picture-in-picture. |
+| **Recently Watched** | Pick up where you left off from Home or from each tab. |
+| **Customisable** | Light and dark themes, a bottom bar you can rearrange, and a quick tour on first launch. |
+| **Auto updates** | A banner on launch checks GitHub Releases. Choose **Update now** or **Later**. |
 
-## Supported content
+Movies and TV Shows are streaming only. Downloads are not available for them.
 
-PiraChest for Android currently focuses on these supported areas:
+## Install
 
-- **Anime** — browse catalogue information, view episodes, choose available providers, watch streams, and download episodes when a compatible source is available.
-- **Movies and TV shows** — browse and stream through hosted players. Downloads are not available for movies and TV shows.
-- **YouTube** — inspect supported YouTube links and download available video or audio formats.
+1. Open the [latest release](https://github.com/PorkSandwitch/PiraChest-Android/releases/latest).
+2. Download `PiraChest-v0.2.0.apk`.
+3. Open it on your phone. Android may ask you to allow installs from your browser or file manager.
 
-Other sections shown as "Coming soon" are not currently supported download features.
+Requires Android 8.0 (API 26) or newer. Updating from an earlier version keeps your data.
 
-Provider and stream availability depends on third-party websites and can change without notice.
+## How it works
 
----
+- **yt-dlp** extracts YouTube links and handles media downloads.
+- **FFmpeg** is bundled for media processing and format handling.
+- **Anime and movie sources** come from third-party providers inside the app. Availability depends on those websites and can change without notice.
 
-## Content and hosting disclaimer
+## Built with
 
-<table>
-<tr>
-<td>
-
-### <img src="https://img.shields.io/badge/IMPORTANT-Content%20Disclaimer-orange?style=flat-square" alt="Important disclaimer"/>
-
-**PiraChest does not host any files or media content.**
-
-The application does not upload, store, or maintain its own collection of videos, anime episodes, or other downloadable media.
-
-It works with information and media sources provided by third-party services and websites. Availability and access depend on those external sources.
-
-Users are responsible for ensuring that their use of the application complies with applicable copyright laws, website terms, and local regulations.
-
-</td>
-</tr>
-</table>
-
----
-
-## How downloads work
-
-- **yt-dlp** handles supported YouTube link extraction and media downloads.
-- **FFmpeg** is bundled for supported media processing and format handling.
-- Anime streams and episode downloads depend on the providers available in the app.
-
-### Technologies used
-
-- Kotlin
-- Jetpack Compose
-- Material 3
-- AndroidX Media3
-- yt-dlp
-- FFmpeg
-- OkHttp
-- Jsoup
-- AniList API
-
----
-
-## Download
-
-Get the latest Android APK from the [GitHub Releases page](https://github.com/PorkSandwitch/PiraChest-Android/releases).
-
-**Current release:** [PiraChest v0.2.0](https://github.com/PorkSandwitch/PiraChest-Android/releases/tag/v0.2.0)
-
-Install the APK manually on your Android device. Android may ask you to allow installations from your browser or file manager.
-
----
+Kotlin · Jetpack Compose · Material 3 · AndroidX Media3 · OkHttp · Jsoup · yt-dlp · FFmpeg · AniList API · TMDB
 
 ## Build from source
 
-### Requirements
+**You need:** Android Studio, JDK 17, Android SDK Platform 36, and a device or emulator on API 26 or newer.
 
-- Android Studio
-- JDK 17
-- Android SDK Platform 36
-- Gradle 8.11.1
-- Android device or emulator (API 26 or newer)
+```bash
+git clone https://github.com/PorkSandwitch/PiraChest-Android.git
+```
 
-### Build instructions
+1. Open the project in Android Studio and set the Gradle JDK to 17.
+2. Install SDK Platform 36 if prompted, then sync Gradle.
+3. Run the `app` configuration.
 
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/PorkSandwitch/PiraChest-Android.git
-   ```
-
-2. Open the project in Android Studio.
-3. Set the Gradle JDK to Java 17.
-4. Install Android SDK Platform 36 if prompted.
-5. Sync the project with Gradle.
-6. Build and run the `app` configuration, or use **Build > Build Bundle(s) / APK(s)**.
-
-The project does not include `local.properties`; Android Studio creates this file for your local SDK installation. Do not commit your own `local.properties` file.
-
-### Release builds
-
-A release APK must be signed with a private release keystore.
-
-- Keep your keystore and passwords somewhere safe.
-- Never commit your keystore to GitHub.
-- Never share your signing credentials.
-- Keep a secure backup of your keystore.
-
-The same signing key is required for future app updates.
-
-To ship an update: bump `versionCode` and `versionName` in `app/build.gradle.kts`, build a signed release APK, then publish a GitHub release tagged `v<versionName>` (for example `v0.2.0`) with that APK attached. Installed apps show an update banner the next time they start.
-
----
+Android Studio creates `local.properties` for your SDK path. Do not commit it.
 
 ## Project status
 
-**Version:** `0.2.0`
+Version **0.2.0**. This is an early release, so some features may be incomplete, and changes to third-party providers can affect streams and downloads.
 
-This is an early release. Some features may be incomplete, and changes to third-party providers or websites may affect stream discovery and downloads.
+Found a bug? [Open an issue](https://github.com/PorkSandwitch/PiraChest-Android/issues) with your device model, Android version, steps to reproduce, and any error message. Please don't post passwords or account tokens.
 
-If you find a bug, please [open an issue](https://github.com/PorkSandwitch/PiraChest-Android/issues).
+## Content disclaimer
 
-When reporting an issue, include:
-
-- Your device model.
-- Android version.
-- Steps to reproduce the problem.
-- Relevant error messages or logs.
-
-Avoid posting passwords, account tokens, or other private information.
-
----
+> [!CAUTION]
+> **PiraChest does not host any files or media.**
+>
+> - It does not upload, store or keep its own collection of videos, anime episodes or other media.
+> - It only works with information and sources provided by third-party websites and services.
+> - You are responsible for making sure your use of the app follows copyright law, website terms and your local rules.
 
 ## Credits
 
-- [TheJustRun/PiraChest](https://github.com/TheJustRun/PiraChest) — original project this Android adaptation is based on.
-- [yt-dlp](https://github.com/yt-dlp/yt-dlp) — YouTube media extraction.
-- [FFmpeg](https://ffmpeg.org/) — media processing.
-- [AniList](https://anilist.co/) — anime catalogue data.
-- The developers and maintainers of the libraries used in this project.
+- [TheJustRun/PiraChest](https://github.com/TheJustRun/PiraChest), the original project this is based on
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [FFmpeg](https://ffmpeg.org/)
+- [AniList](https://anilist.co/) and [TMDB](https://www.themoviedb.org/) for catalogue data
+- The developers and maintainers of the libraries used here
 
-This repository is maintained separately from the original desktop project. Please report Android-specific issues here. Issues related to the original desktop application should be reported to the [upstream repository](https://github.com/TheJustRun/PiraChest).
-
----
+Android-specific issues belong in this repository. Issues with the original desktop app should go to the [upstream repository](https://github.com/TheJustRun/PiraChest).
 
 ## License
 
-This Android adaptation is based on the upstream PiraChest project, which identifies its license as the **PolyForm Noncommercial License 1.0.0**.
-
-This project uses the same license for portions derived from or covered by the upstream project. The license is noncommercial. Review the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/) before using, modifying, or redistributing this project.
-
-Third-party libraries and components may have their own licenses. Those remain subject to their respective license terms.
+Based on the upstream PiraChest project, which uses the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/). This project uses the same license for portions derived from or covered by the upstream project. The license is noncommercial, so please read it before using, modifying or redistributing. Third-party libraries keep their own licenses.
