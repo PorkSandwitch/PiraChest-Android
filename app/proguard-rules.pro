@@ -1,0 +1,10 @@
+-keep class com.yausername.** { *; }
+-keep class com.fasterxml.jackson.** { *; }
+-keep class androidx.media3.** { *; }
+-keep class org.jsoup.** { *; }
+-keep class org.apache.commons.compress.** { *; }
+-keep class org.apache.commons.io.** { *; }
+-dontwarn com.fasterxml.jackson.**
+-dontwarn org.apache.commons.**
+-dontwarn org.jsoup.**
+-dontwarn com.google.re2j.**

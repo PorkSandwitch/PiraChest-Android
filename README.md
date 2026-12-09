@@ -1,4 +1,52 @@
+<<<<<<< Updated upstream
 ![PiraChest Banner](https://github.com/user-attachments/assets/9ec37694-bbe5-410c-80bb-191f57f63eb1)
+=======
+# PiraChest for Android
+
+An Android adaptation of PiraChest, focused on **Anime, Movies, TV Shows and YouTube**.
+
+> [!WARNING]
+> **AI-assisted development:** Free AI models and tools were used during development to help debug, refactor, and improve parts of the code. Their suggestions were reviewed and tested, but they can still be wrong. This is an early release, so please report bugs with clear reproduction steps.
+
+This project is based on [TheJustRun/PiraChest](https://github.com/TheJustRun/PiraChest). It is a separate Android adaptation, not the original desktop application or an official release from the upstream maintainer.
+
+---
+
+## Features
+
+### Anime
+- Anime discovery and catalogue information from AniList.
+- Episode browsing and provider selection.
+- Built-in video playback.
+- Fullscreen playback and screen rotation.
+- Episode downloads when a compatible source is available.
+
+### Movies and TV shows
+- Browse trending, popular and top-rated titles from TMDB, and search.
+- Watch through hosted embedded players inside the app.
+- **Recently Watched** rows on Home and in each tab to pick up where you left off.
+- Per-episode watched tracking for TV shows, with "Continue" and automatic next-season handling.
+
+### YouTube
+- YouTube video link fetching.
+- Video and audio downloads.
+- Available format and quality selection.
+- Video information and thumbnail previews.
+- yt-dlp integration for media extraction.
+
+### Other features
+- Download queue with progress information.
+- Download history.
+- Local media playback.
+- FFmpeg integration for media processing.
+- Update banner on app start (checks GitHub Releases; choose **Update now** or **Later**).
+- App appearance and playback settings.
+- Dark theme support.
+
+---
+
+## Screenshots
+>>>>>>> Stashed changes
 
 <p align="center">
   <a href="https://justrun.is-a.dev/pirachest/"><img src="https://cdn.jsdelivr.net/gh/JMcrafter26/badges@main/src/assets/documentation/website/cozy.svg" alt="Website"></a>
@@ -20,15 +68,75 @@
 
 The idea is simple: stop jumping between a million different apps and websites when you can have the stuff you actually use in one place.
 
+<<<<<<< Updated upstream
 And yes, you can customize the hell out of it.
 
 <img src="https://cdn.jsdelivr.net/gh/JMcrafter26/badges@main/src/assets/built-with/python/cozy.svg" alt="madewithpython">
+=======
+PiraChest for Android currently focuses on these supported areas:
+
+- **Anime** — browse catalogue information, view episodes, choose available providers, watch streams, and download episodes when a compatible source is available.
+- **Movies and TV shows** — browse and stream through hosted players. Downloads are not available for movies and TV shows.
+- **YouTube** — inspect supported YouTube links and download available video or audio formats.
+
+Other sections shown as "Coming soon" are not currently supported download features.
+
+Provider and stream availability depends on third-party websites and can change without notice.
+
+---
+
+## Content and hosting disclaimer
+
+<table>
+<tr>
+<td>
+
+### <img src="https://img.shields.io/badge/IMPORTANT-Content%20Disclaimer-orange?style=flat-square" alt="Important disclaimer"/>
+
+**PiraChest does not host any files or media content.**
+
+The application does not upload, store, or maintain its own collection of videos, anime episodes, or other downloadable media.
+
+It works with information and media sources provided by third-party services and websites. Availability and access depend on those external sources.
+
+Users are responsible for ensuring that their use of the application complies with applicable copyright laws, website terms, and local regulations.
+
+</td>
+</tr>
+</table>
+
+---
+
+## How downloads work
+
+- **yt-dlp** handles supported YouTube link extraction and media downloads.
+- **FFmpeg** is bundled for supported media processing and format handling.
+- Anime streams and episode downloads depend on the providers available in the app.
+
+### Technologies used
+
+- Kotlin
+- Jetpack Compose
+- Material 3
+- AndroidX Media3
+- yt-dlp
+- FFmpeg
+- OkHttp
+- Jsoup
+- AniList API
+
+---
+>>>>>>> Stashed changes
 
 ## Download
 
 Get the latest build from [GitHub Releases](https://github.com/TheJustRun/PiraChest/releases).
 
+<<<<<<< Updated upstream
 [![Download](https://img.shields.io/badge/Download-Latest%20Release-brightgreen?style=for-the-badge)](https://github.com/TheJustRun/PiraChest/releases)
+=======
+**Current release:** [PiraChest v0.2.0](https://github.com/PorkSandwitch/PiraChest-Android/releases/tag/v0.2.0)
+>>>>>>> Stashed changes
 
 | Platform | Formats |
 | --- | --- |
@@ -75,16 +183,28 @@ A local SQLite-indexed catalog covering **70+ console platforms**. Filters inclu
 
 Because manually sorting thousands of ROMs sounds like a fantastic way to waste an entire weekend.
 
+<<<<<<< Updated upstream
 ### PC Game Repacks
+=======
+To ship an update: bump `versionCode` and `versionName` in `app/build.gradle.kts`, build a signed release APK, then publish a GitHub release tagged `v<versionName>` (for example `v0.2.0`) with that APK attached. Installed apps show an update banner the next time they start.
+
+---
+>>>>>>> Stashed changes
 
 Browse games in a grid, check game details, look at upcoming releases, and choose which files to download.
 
+<<<<<<< Updated upstream
 * Grid view and game details
 * Upcoming games page
 * Selective downloads
 * Torrent integration
 
 ### Music
+=======
+**Version:** `0.2.0`
+
+This is an early release. Some features may be incomplete, and changes to third-party providers or websites may affect stream discovery and downloads.
+>>>>>>> Stashed changes
 
 Search for music, play tracks, choose audio quality, and customize the lyrics panel.
 
