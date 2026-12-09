@@ -48,7 +48,7 @@ fun DownloadedVideoPlayer(filePath: String, modifier: Modifier = Modifier, title
     val activity = remember(context) { context.findActivity() }
     val windows = rememberHostWindows()
     val file = remember(filePath) { File(filePath) }
-    
+
     val sourceExists = remember(filePath) { MediaPublisher.exists(context, filePath) }
     val mediaUri = remember(filePath) {
         if (filePath.startsWith("content://")) Uri.parse(filePath) else Uri.fromFile(file)
@@ -96,12 +96,12 @@ fun DownloadedVideoPlayer(filePath: String, modifier: Modifier = Modifier, title
         windows.forEach { setImmersive(it, true) }
         onDispose { windows.forEach { setImmersive(it, false) } }
     }
-    
+
     DisposableEffect(activity) {
         val old = activity?.requestedOrientation
         onDispose { activity?.requestedOrientation = old ?: ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED }
     }
-    
+
     LaunchedEffect(orientationMode, videoIsWide) {
         activity?.requestedOrientation = when (orientationMode) {
             OrientationMode.LANDSCAPE -> ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE

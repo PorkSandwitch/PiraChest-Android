@@ -38,7 +38,7 @@ val PiraThemePresets = listOf(
 )
 
 @Composable
-fun PiraTheme(themeId: String = "desktop_dark", mode: String = "system", content: @Composable () -> Unit) {
+fun PiraTheme(themeId: String = "desktop_light", mode: String = "system", content: @Composable () -> Unit) {
     val preset = PiraThemePresets.firstOrNull { it.id == themeId } ?: PiraThemePresets.first()
     val dark = when (mode) { "dark" -> true; "light" -> false; else -> isSystemInDarkTheme() }
     val scheme = remember(preset, dark) { buildScheme(preset, dark) }

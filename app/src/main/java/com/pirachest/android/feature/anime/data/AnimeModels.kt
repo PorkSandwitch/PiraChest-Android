@@ -40,7 +40,9 @@ data class VideoStreamSource(
     val quality: String,
     val isHls: Boolean,
     val headers: Map<String, String> = emptyMap(),
-    val subtitles: List<SubtitleTrack> = emptyList()
+    val subtitles: List<SubtitleTrack> = emptyList(),
+    /** True when [url] is a hosted player embed rather than a direct media URL. */
+    val isEmbed: Boolean = false
 )
 
 data class SubtitleTrack(

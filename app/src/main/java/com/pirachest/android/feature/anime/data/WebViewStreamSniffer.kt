@@ -40,7 +40,7 @@ object WebViewStreamSniffer {
                     javaScriptEnabled = true
                     domStorageEnabled = true
                     mediaPlaybackRequiresUserGesture = false
-                    
+
                     blockNetworkImage = true
                     loadsImagesAutomatically = false
                 }

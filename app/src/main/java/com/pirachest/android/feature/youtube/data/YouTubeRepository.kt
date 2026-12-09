@@ -257,7 +257,7 @@ class YouTubeRepository(private val context: Context) {
             ?: File(context.filesDir, "downloads")
         val outputDir = File(baseDir, "PiraChest").apply { mkdirs() }
         val processId = UUID.randomUUID().toString()
-        
+
         val taskDir = File(outputDir, processId).apply { mkdirs() }
         val cachedInfo = infoFileFor(url).takeIf {
             it.exists() && System.currentTimeMillis() - it.lastModified() < 30 * 60 * 1000L
@@ -272,7 +272,7 @@ class YouTubeRepository(private val context: Context) {
             addOption("--no-playlist")
 
             addOption("--http-chunk-size", "10M")
-            addOption("--concurrent-fragments", "4")
+            addOption("--concurrent-fragments", "8")
             addOption("--socket-timeout", "20")
             addOption("--retries", "5")
             addOption("--fragment-retries", "10")
@@ -293,7 +293,7 @@ class YouTubeRepository(private val context: Context) {
         val request = newRequest(true)
         val lastProgress = AtomicReference(0f)
         val lastEmitAt = java.util.concurrent.atomic.AtomicLong(0L)
-        
+
         fun emit(percent: Float, eta: Long) {
             val now = android.os.SystemClock.elapsedRealtime()
             if (percent <= lastProgress.get()) return
@@ -327,7 +327,7 @@ class YouTubeRepository(private val context: Context) {
                 try {
                     YoutubeDL.getInstance().execute(request, processId, onLine)
                 } catch (e: Exception) {
-                    
+
                     if (cachedInfo == null) throw e
                     infoFileFor(url).delete()
                     YoutubeDL.getInstance().execute(newRequest(false), processId, onLine)
@@ -344,7 +344,7 @@ class YouTubeRepository(private val context: Context) {
             ?: error("Download finished but output file was not found.")
         val title = file.nameWithoutExtension
         val published = MediaPublisher.publish(context, file)
-        
+
         runCatching { taskDir.deleteRecursively() }
         DownloadResult(file, title, published.location, published.uri)
     }
@@ -361,10 +361,12 @@ class YouTubeRepository(private val context: Context) {
             addOption("--extractor-retries", "1")
             addOption("--no-progress")
             if (forceIpv4) addOption("--force-ipv4")
-            
+
             addOption("--cache-dir", ytDlpCacheDir().absolutePath)
             addOption("--js-runtimes", "quickjs")
             addOption("--remote-components", "ejs:github")
+            // Skip auto-translated subtitle tracks: unused here, and they bloat the JSON yt-dlp builds and we parse.
+            addOption("--extractor-args", "youtube:skip=translated_subs")
         }
         val started = android.os.SystemClock.elapsedRealtime()
         val response = YoutubeDL.getInstance().execute(request, UUID.randomUUID().toString())
@@ -413,7 +415,7 @@ class YouTubeRepository(private val context: Context) {
 
     private companion object {
         const val TAG = "PiraChestYtDlp"
-        const val INFO_CACHE_TTL_MS = 10 * 60 * 1000L
+        const val INFO_CACHE_TTL_MS = 30 * 60 * 1000L
     }
 
     private fun validateUrl(value: String) {

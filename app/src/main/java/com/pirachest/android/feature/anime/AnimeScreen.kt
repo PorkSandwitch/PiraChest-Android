@@ -414,7 +414,7 @@ private fun AnimeDetailAndEpisodesView(
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(bottom = 24.dp)
     ) {
-        
+
         item {
             Box(
                 modifier = Modifier

@@ -20,7 +20,7 @@ class AnimeDownloader(private val context: Context) {
     suspend fun download(
         stream: VideoStreamSource,
         displayName: String,
-        
+
         maxHeight: Int? = null,
         onProgress: (DownloadProgress) -> Unit
     ): DownloadResult = withContext(Dispatchers.IO) {
@@ -39,7 +39,7 @@ class AnimeDownloader(private val context: Context) {
             addOption("--retries", "5")
             addOption("--fragment-retries", "10")
             addOption("--remux-video", "mkv")
-            
+
             addOption("--all-subs")
             addOption("--embed-subs")
             if (maxHeight != null) addOption("-S", "res:$maxHeight")
@@ -84,7 +84,7 @@ class AnimeDownloader(private val context: Context) {
         stream.subtitles
             .distinctBy { it.url }
             .filterNot { it.label.contains("thumb", ignoreCase = true) || it.url.contains("thumbnail", ignoreCase = true) }
-            
+
             .sortedByDescending { it.language.startsWith("en", ignoreCase = true) || it.label.contains("english", ignoreCase = true) }
             .take(4)
             .forEach { track ->

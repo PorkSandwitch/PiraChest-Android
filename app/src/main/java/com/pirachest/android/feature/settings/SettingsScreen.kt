@@ -28,6 +28,11 @@ import androidx.compose.ui.unit.dp
 import com.pirachest.android.BuildConfig
 import com.pirachest.android.core.downloads.DownloadManagerStore
 import com.pirachest.android.core.preferences.AppPreferences
+import com.pirachest.android.core.update.AppUpdater
+import com.pirachest.android.core.update.UpdateCheck
+import com.pirachest.android.core.update.UpdateInfo
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 import com.pirachest.android.ui.theme.PiraThemePreset
 import com.pirachest.android.ui.theme.PiraThemePresets
 
@@ -39,6 +44,10 @@ fun SettingsScreen(
     themeMode: String,
     onThemeChange: (String) -> Unit,
     onThemeModeChange: (String) -> Unit,
+    navTabs: Set<String>,
+    onNavTabsChange: (Set<String>) -> Unit,
+    showHomeLibrary: Boolean,
+    onShowHomeLibraryChange: (Boolean) -> Unit,
 ) {
     val context = LocalContext.current
     var showThemes by remember { mutableStateOf(false) }
@@ -87,9 +96,43 @@ fun SettingsScreen(
                     }
                 }
                                 TextButton(onClick = {
-                    onThemeChange("desktop_dark")
+                    onThemeChange("desktop_light")
                     onThemeModeChange("system")
                 }, modifier = Modifier.align(Alignment.End)) { Text("Reset appearance") }
+            }
+        }
+        item { SectionHeading("Bottom bar") }
+        item {
+            SettingsCard {
+                Text(
+                    "Choose which tabs appear in the bottom bar. Home (left) and Downloads (right) are always there. " +
+                        "Hidden sections are still available from the Home screen.",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall
+                )
+                listOf(
+                    Triple("ANIME", "Anime", Icons.Rounded.Movie),
+                    Triple("MOVIES", "Movies", Icons.Rounded.LiveTv),
+                    Triple("TV", "TV Shows", Icons.Rounded.Tv),
+                    Triple("YOUTUBE", "YouTube", Icons.Rounded.PlayCircle)
+                ).forEach { (key, label, icon) ->
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(icon, null, tint = MaterialTheme.colorScheme.primary)
+                        Spacer(Modifier.width(12.dp))
+                        Text(label, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
+                        Switch(
+                            checked = key in navTabs,
+                            onCheckedChange = { on -> onNavTabsChange(if (on) navTabs + key else navTabs - key) }
+                        )
+                    }
+                }
+                HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = .25f))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Show \"Library\" on Home", fontWeight = FontWeight.Medium)
+                        Text("The upcoming Music, Manga, Live channels and Games rows.", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+                    }
+                    Switch(checked = showHomeLibrary, onCheckedChange = onShowHomeLibraryChange)
+                }
             }
         }
         item { SectionHeading("Playback") }
@@ -186,6 +229,8 @@ fun SettingsScreen(
                 }
             }
         }
+        item { SectionHeading("App updates") }
+        item { UpdateCard() }
         item { SectionHeading("About") }
         item {
             SettingsCard {
@@ -287,4 +332,84 @@ private fun formatBytes(bytes: Long): String {
     val kb = bytes / 1024.0
     if (kb < 1024) return String.format(java.util.Locale.US, "%.1f KB", kb)
     return String.format(java.util.Locale.US, "%.1f MB", kb / 1024.0)
+}
+
+@Composable private fun UpdateCard() {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var checking by remember { mutableStateOf(false) }
+    var status by remember { mutableStateOf<String?>(null) }
+    var update by remember { mutableStateOf<UpdateInfo?>(null) }
+    var progress by remember { mutableStateOf<Float?>(null) }
+    var failed by remember { mutableStateOf(false) }
+
+    fun fail(e: Throwable) { failed = true; status = e.message ?: "Something went wrong" }
+
+    SettingsCard {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text("Update from GitHub", fontWeight = FontWeight.SemiBold)
+            Text(
+                "Installed: v${BuildConfig.VERSION_NAME}. Updates are downloaded from github.com/${AppUpdater.GITHUB_OWNER}/${AppUpdater.GITHUB_REPO}.",
+                color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall
+            )
+        }
+        status?.let {
+            Text(it, style = MaterialTheme.typography.bodyMedium,
+                color = if (failed) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)
+        }
+        update?.let { info ->
+            if (info.notes.isNotBlank()) {
+                Text(info.notes.take(600), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+            }
+        }
+        progress?.let { LinearProgressIndicator(progress = { it }, modifier = Modifier.fillMaxWidth()) }
+
+        val info = update
+        if (info == null) {
+            OutlinedButton(
+                enabled = !checking,
+                modifier = Modifier.fillMaxWidth(),
+                onClick = {
+                    checking = true; failed = false; status = "Checking for updates…"
+                    scope.launch {
+                        try {
+                            when (val r = AppUpdater.check()) {
+                                is UpdateCheck.Available -> { update = r.info; status = "Version ${r.info.versionName} is available." }
+                                UpdateCheck.UpToDate -> status = "You're on the latest version."
+                            }
+                        } catch (c: CancellationException) { throw c } catch (e: Throwable) { fail(e) }
+                        checking = false
+                    }
+                }
+            ) {
+                Icon(Icons.Rounded.SystemUpdate, null); Spacer(Modifier.width(8.dp))
+                Text(if (checking) "Checking…" else "Check for updates")
+            }
+        } else {
+            Button(
+                enabled = progress == null,
+                modifier = Modifier.fillMaxWidth(),
+                onClick = {
+                    if (!AppUpdater.canInstall(context)) {
+                        status = "Allow PiraChest to install apps in the screen that just opened, then come back and tap Update again."
+                        failed = false
+                        AppUpdater.openInstallPermissionSettings(context)
+                        return@Button
+                    }
+                    failed = false; progress = 0f; status = "Downloading update…"
+                    scope.launch {
+                        try {
+                            val apk = AppUpdater.download(context, info) { progress = it }
+                            status = "Download finished. Confirm the install when Android asks."
+                            AppUpdater.install(context, apk)
+                        } catch (c: CancellationException) { throw c } catch (e: Throwable) { fail(e) }
+                        progress = null
+                    }
+                }
+            ) {
+                Icon(Icons.Rounded.Download, null); Spacer(Modifier.width(8.dp))
+                Text(if (progress == null) "Download & install v${info.versionName}" else "Downloading…")
+            }
+        }
+    }
 }

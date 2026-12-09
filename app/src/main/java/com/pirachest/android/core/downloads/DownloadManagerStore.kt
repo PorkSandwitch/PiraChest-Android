@@ -21,7 +21,7 @@ data class DownloadItem(
     val progress: Float = 0f,
     val status: DownloadStatus = DownloadStatus.QUEUED,
     val detail: String = "Waiting to start",
-    
+
     val filePath: String? = null,
     val savedLocation: String? = null
 )
@@ -39,7 +39,7 @@ object DownloadManagerStore {
         if (appContext != null) return
         appContext = context.applicationContext
         val restored = DownloadHistoryStorage.load(context.applicationContext).map { item ->
-            
+
             if (item.status == DownloadStatus.QUEUED || item.status == DownloadStatus.DOWNLOADING) {
                 item.copy(status = DownloadStatus.FAILED, detail = "Interrupted because the app was closed. Start it again.")
             } else item

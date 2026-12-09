@@ -102,7 +102,7 @@ class AnimeGGStreamProvider(
                         )
                     }
                 }
-                
+
                 if (scraped.first.isEmpty()) {
                     WebViewStreamSniffer.sniffStreamUrl(
                         context = context,

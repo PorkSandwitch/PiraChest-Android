@@ -10,7 +10,7 @@ data class HistoryEntry(
     val updatedAt: Long,
     val watched: Set<Int>
 ) {
-    
+
     val continueEpisode: Int
         get() = if (lastEpisode in watched) lastEpisode + 1 else lastEpisode
 }

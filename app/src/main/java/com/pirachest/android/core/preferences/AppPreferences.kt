@@ -10,7 +10,7 @@ object AppPreferences {
     private const val SOFTWARE_DECODING = "software_decoding"
     private const val YTDLP_LAST_CHECK = "ytdlp_last_update_check"
 
-    fun themeId(context: Context): String = prefs(context).getString(THEME_ID, "desktop_dark") ?: "desktop_dark"
+    fun themeId(context: Context): String = prefs(context).getString(THEME_ID, "desktop_light") ?: "desktop_light"
     fun themeMode(context: Context): String = prefs(context).getString(THEME_MODE, "system") ?: "system"
     fun downloadTreeUri(context: Context): String? = prefs(context).getString(DOWNLOAD_TREE_URI, null)
 
@@ -32,6 +32,36 @@ object AppPreferences {
     fun animeQuality(context: Context): String = prefs(context).getString("anime_quality", "best") ?: "best"
     fun setAnimeAudio(context: Context, value: String) = prefs(context).edit().putString("anime_audio", value).apply()
     fun setAnimeQuality(context: Context, value: String) = prefs(context).edit().putString("anime_quality", value).apply()
+
+    fun movieQuality(context: Context): String = prefs(context).getString("movie_quality", "best") ?: "best"
+    fun setMovieQuality(context: Context, value: String) = prefs(context).edit().putString("movie_quality", value).apply()
+
+    fun tvQuality(context: Context): String = prefs(context).getString("tv_quality", "best") ?: "best"
+    fun setTvQuality(context: Context, value: String) = prefs(context).edit().putString("tv_quality", value).apply()
+
+    /** Which optional tabs appear in the bottom bar. Home and Downloads are always shown. */
+    val ALL_NAV_TABS = listOf("ANIME", "MOVIES", "TV", "YOUTUBE")
+    fun navTabs(context: Context): Set<String> =
+        prefs(context).getStringSet("nav_tabs", null)?.filter { it in ALL_NAV_TABS }?.toSet() ?: setOf("ANIME", "YOUTUBE")
+    fun setNavTabs(context: Context, value: Set<String>) =
+        prefs(context).edit().putStringSet("nav_tabs", value.toSet()).apply()
+
+    fun showHomeLibrary(context: Context): Boolean = prefs(context).getBoolean("show_home_library", true)
+    fun setShowHomeLibrary(context: Context, value: Boolean) =
+        prefs(context).edit().putBoolean("show_home_library", value).apply()
+
+    fun onboardingDone(context: Context): Boolean = prefs(context).getBoolean("onboarding_done", false)
+    fun setOnboardingDone(context: Context, value: Boolean) = prefs(context).edit().putBoolean("onboarding_done", value).apply()
+
+    /** "Later" on the update banner hides that version for a day, then it reappears. */
+    fun isUpdateSnoozed(context: Context, version: String): Boolean {
+        val p = prefs(context)
+        return p.getString("update_snooze_version", null) == version &&
+            System.currentTimeMillis() < p.getLong("update_snooze_until", 0L)
+    }
+    fun snoozeUpdate(context: Context, version: String, millis: Long = 24L * 60 * 60 * 1000) =
+        prefs(context).edit().putString("update_snooze_version", version)
+            .putLong("update_snooze_until", System.currentTimeMillis() + millis).apply()
 
     private fun prefs(context: Context) = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 }

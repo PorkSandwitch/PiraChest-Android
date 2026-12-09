@@ -68,7 +68,7 @@ fun rememberHostWindows(): List<Window> {
 
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 fun createPlayerView(context: Context): PlayerView = PlayerView(context).apply {
-    useController = false 
+    useController = false
     setShowBuffering(PlayerView.SHOW_BUFFERING_NEVER)
     resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT
     keepScreenOn = true
