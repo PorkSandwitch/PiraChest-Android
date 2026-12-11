@@ -1,4 +1,4 @@
-<div align="center">
+ <div align="center">
 
 <img src="app/src/main/res/drawable-nodpi/pirachest_logo.png" width="110" alt="PiraChest logo"/>
 
@@ -27,9 +27,6 @@
 
 An Android adaptation of [PiraChest](https://github.com/TheJustRun/PiraChest). It is a separate project, not the original desktop application and not an official release from the upstream maintainer.
 
-> [!WARNING]
-> **AI-assisted development:** free AI models and tools helped debug, refactor and improve parts of the code. Their suggestions were reviewed and tested, but can still be wrong. This is an early release, so please report bugs with clear reproduction steps.
-
 ## Screenshots
 
 <p align="center">
@@ -45,31 +42,41 @@ An Android adaptation of [PiraChest](https://github.com/TheJustRun/PiraChest). I
 <td width="33%" valign="top">
 
 ### 🎌 Anime
-Browse the AniList catalogue, pick episodes and providers, and watch in the built-in player.
 
-- Episode browsing and server selection
+Explore anime titles and episodes.
+
+- AniList catalogue browsing
+- Episode listings
+- Source and provider selection
+- Built-in media player
 - Fullscreen and screen rotation
-- Episode downloads where a source allows it
+- Source availability and media options
 
 </td>
 <td width="33%" valign="top">
 
 ### 🎬 Movies and TV
-Trending, popular and top-rated titles from TMDB, with search and one-tap watching.
 
-- Hosted players inside the app
-- Per-episode watched tracking
-- Continue and automatic next season
+Browse movies and television shows.
+
+- Trending and popular titles
+- Top-rated catalogue
+- Search and title information
+- Season and episode browsing
+- Viewing progress tracking
+- Integrated media browsing
 
 </td>
 <td width="33%" valign="top">
 
 ### ▶️ YouTube
-Paste a link and download exactly what you want.
 
-- Video and audio downloads
+Paste a link and access available media options.
+
+- Video and audio options
 - Format and quality selection
 - Details and thumbnail preview
+- Download management
 
 </td>
 </tr>
@@ -79,15 +86,15 @@ Paste a link and download exactly what you want.
 
 | | |
 |---|---|
-| ⏯️ **Recently Watched** | Resume movies, shows and anime from Home or from each tab. |
-| 📥 **Download manager** | Live queue with progress, full history and local playback. |
-| 🖼️ **Picture-in-picture** | Keep watching while you use other apps. |
+| ⏯️ **Recently Watched** | Access recently viewed movies, shows and anime from Home or their respective tabs. |
+| 📥 **Download Manager** | Live queue with progress, full history and local playback. |
+| 🖼️ **Picture-in-Picture** | Keep supported media playback in a floating window. |
 | 🎨 **Make it yours** | Light and dark themes, plus a bottom bar you can rearrange. |
 | 🔄 **Built-in updates** | A banner on launch checks GitHub Releases. Choose **Update now** or **Later**. |
 | 👋 **Quick tour** | A short first-launch walkthrough, shown once. |
 
 > [!NOTE]
-> Movies and TV Shows are streaming only. Downloads are not available for them.
+> Movies and TV Shows are for browsing and source discovery. Downloads are not available for these sections.
 
 ## Install
 
@@ -95,16 +102,18 @@ Paste a link and download exactly what you want.
 2. Download `PiraChest-v0.2.0.apk`.
 3. Open it on your phone. Android may ask you to allow installs from your browser or file manager.
 
-Requires Android 8.0 (API 26) or newer. Updating from an earlier version keeps your data.
+Requires Android 8.0 (API 26) or newer. Updating from an earlier version keeps your data when using the same signing key.
 
 > [!IMPORTANT]
 > **Coming from v0.1.0?** Install this APK manually once. From 0.2.0 onward, the app updates itself.
 
 ## How it works
 
-- **yt-dlp** extracts YouTube links and handles media downloads.
+- **yt-dlp** extracts YouTube links and handles supported media downloads.
 - **FFmpeg** is bundled for media processing and format handling.
-- **Anime and movie sources** come from third-party providers inside the app. Availability depends on those websites and can change without notice.
+- **Anime and movie sources** provide catalogue information and external source availability through third-party services.
+
+Availability depends on those websites and services and can change without notice.
 
 ## Built with
 
@@ -180,7 +189,7 @@ Android Studio creates `local.properties` for your SDK path. Do not commit it.
 
 ## Project status
 
-Version **0.2.0**. This is an early release, so some features may be incomplete, and changes to third-party providers can affect streams and downloads.
+Version **0.2.0**. This is an early release, so some features may be incomplete, and changes to third-party providers can affect availability.
 
 Found a bug? Tell us on [Telegram](https://t.me/pirachestandroid) or [open an issue](https://github.com/PorkSandwitch/PiraChest-Android/issues) with your device model, Android version, steps to reproduce, and any error message. Please don't post passwords or account tokens.
 
