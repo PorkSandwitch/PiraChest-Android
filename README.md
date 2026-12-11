@@ -94,7 +94,7 @@ Paste a link and access available media options.
 | 👋 **Quick tour** | A short first-launch walkthrough, shown once. |
 
 > [!NOTE]
-> Movies and TV Shows are for browsing and source discovery. Downloads are not available for these sections.
+> Movies and TV Shows are for browsing and Watching. Downloads are not available for these sections.
 
 ## Install
 
